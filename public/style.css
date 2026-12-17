@@ -1,0 +1,339 @@
+
+/* =====================================
+   CET138 FULL STACK DEVELOPMENT
+   Assignment 1 - Portfolio
+   Custom Stylesheet
+===================================== */
+
+/* Global Settings */
+
+:root {
+    --primary: #2563eb;
+    --secondary: #1e293b;
+    --background: #f8fafc;
+    --text: #334155;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 75px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* Navigation */
+
+.navbar {
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 21px;
+    letter-spacing: 0.5px;
+}
+
+.navbar .nav-link {
+    color: #ffffff;
+    margin-left: 8px;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    color: #60a5fa;
+}
+
+/* Hero Section */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #1d4ed8
+    );
+
+    color: var(--white);
+    padding: 110px 20px;
+}
+
+.hero .eyebrow {
+    color: #bfdbfe;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero h3 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: 0 auto 25px;
+    font-size: 17px;
+}
+
+.hero .btn {
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* General Sections */
+
+.section {
+    padding: 75px 0;
+}
+
+.section h2 {
+    color: var(--secondary);
+    font-size: 32px;
+    font-weight: 750;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--primary);
+    padding-left: 15px;
+}
+
+.section h4 {
+    color: var(--secondary);
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.section h5 {
+    color: var(--secondary);
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.section p {
+    margin-bottom: 18px;
+}
+
+.section ul {
+    padding-left: 25px;
+    margin-bottom: 25px;
+}
+
+.section li {
+    margin-bottom: 8px;
+}
+
+/* Portfolio Cards */
+
+.portfolio-card {
+    background-color: var(--white);
+    padding: 28px;
+    border-radius: 12px;
+    height: 100%;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.portfolio-card h4 {
+    color: var(--primary);
+}
+
+/* Demonstration Boxes */
+
+.demo-box {
+    background-color: var(--white);
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.demo-box h4 {
+    color: var(--primary);
+}
+
+/* CSS Practical Demonstration */
+
+.css-demo {
+    background: linear-gradient(
+        135deg,
+        #dbeafe,
+        #eff6ff
+    );
+
+    padding: 35px;
+    border-radius: 15px;
+    border: 2px solid #93c5fd;
+
+    transition: all 0.3s ease;
+}
+
+.css-demo:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.css-demo h3 {
+    color: #1d4ed8;
+    margin-bottom: 15px;
+}
+
+.css-demo p {
+    color: #1e40af;
+}
+
+/* Buttons */
+
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Forms */
+
+.form-control {
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+/* Code Elements */
+
+code {
+    background-color: #e2e8f0;
+    color: #be123c;
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Bootstrap Cards */
+
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Contact Status */
+
+#contactStatus {
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    background-color: #0f172a !important;
+    padding: 35px 15px !important;
+}
+
+footer h5 {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+footer p {
+    margin-bottom: 6px;
+    color: #cbd5e1;
+}
+
+/* Responsive Design */
+
+@media screen and (max-width: 768px) {
+
+    .hero {
+        padding: 75px 18px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero h3 {
+        font-size: 21px;
+    }
+
+    .section {
+        padding: 50px 0;
+    }
+
+    .section h2 {
+        font-size: 26px;
+    }
+
+    .portfolio-card,
+    .demo-box {
+        padding: 22px;
+    }
+
+    .navbar .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .section h2 {
+        font-size: 23px;
+    }
+
+    .demo-box {
+        padding: 18px;
+    }
+
+}

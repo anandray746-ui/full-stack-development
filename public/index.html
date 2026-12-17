@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="CET138 Full Stack Development ePortfolio demonstrating HTML, CSS, Bootstrap, JavaScript and backend development.">
+
+    <title>CET138 | Full Stack Development Portfolio</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="#home">
+                My Developer Portfolio
+            </a>
+
+            <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#fullstack">Full Stack</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#html">HTML</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#css">CSS</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#bootstrap">Bootstrap</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#javascript">JavaScript</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Home Section -->
+    <header id="home" class="hero text-center">
+
+        <div class="container">
+
+            <p class="eyebrow">CET138 · Assignment 1</p>
+
+            <h1>Full Stack Development Portfolio</h1>
+
+            <h3>Welcome to My Developer Portfolio</h3>
+
+            <p>
+                My name is Anand Kumar Ray.
+                This portfolio demonstrates my understanding
+                of modern web development technologies through
+                explanations and practical examples.
+            </p>
+
+            <a href="#fullstack" class="btn btn-primary btn-lg">
+                Explore My Portfolio
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- 1. Full Stack Development -->
+        <section id="fullstack" class="section">
+
+            <div class="container">
+
+                <h2>1. What is Full Stack Development?</h2>
+
+                <p>
+                    Full Stack Development is the process of developing
+                    both the frontend and backend of a web application.
+                    A full stack developer works with the user interface,
+                    server-side programming, databases and application
+                    functionality.
+                </p>
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+
+                        <div class="portfolio-card">
+
+                            <h4>Frontend Development</h4>
+
+                            <p>
+                                Frontend development focuses on the visual
+                                part of a website that users interact with.
+                                Technologies include HTML, CSS, Bootstrap
+                                and JavaScript.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="portfolio-card">
+
+                            <h4>Backend Development</h4>
+
+                            <p>
+                                Backend development manages server-side
+                                operations, application logic and
+                                communication between the frontend
+                                and database. This project uses Node.js
+                                and Express.js.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="portfolio-card">
+
+                            <h4>Database Development</h4>
+
+                            <p>
+                                Databases store and organise application
+                                information. This project uses MySQL
+                                to store contact form messages.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <h5 class="mt-4">How the parts work together</h5>
+
+                <p>
+                    A user interacts with the frontend through a browser.
+                    The frontend sends a request to the backend server.
+                    The backend processes the request and communicates
+                    with the database when necessary. The server then
+                    returns a response to the frontend.
+                </p>
+
+
+                <div class="demo-box">
+
+                    <h4>Full Stack Practical Demonstration</h4>
+
+                    <p>
+                        This portfolio demonstrates frontend development
+                        using HTML, CSS, Bootstrap and JavaScript.
+                        It also includes a backend developed with
+                        Node.js and Express.js, connected to a MySQL
+                        database.
+                    </p>
+
+                    <p>
+                        The contact form sends information to the
+                        backend API. The backend stores the submitted
+                        name, email and message in the MySQL database.
+                    </p>
+
+                    <p>
+                        This demonstrates how frontend, backend
+                        and database technologies work together
+                        in a full stack web application.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- 2. HTML -->
+        <section id="html" class="section bg-light">
+
+            <div class="container">
+
+                <h2>2. HTML (HyperText Markup Language)</h2>
+
+                <p>
+                    HTML is the standard markup language used to create
+                    the structure of web pages. It uses elements and tags
+                    to organise headings, paragraphs, images, links,
+                    lists, tables and forms.
+                </p>
+
+
+                <h5>Important HTML Elements</h5>
+
+                <ul>
+
+                    <li>
+                        <code>&lt;h1&gt;</code> –
+                        Creates a main heading.
+                    </li>
+
+                    <li>
+                        <code>&lt;p&gt;</code> –
+                        Creates a paragraph.
+                    </li>
+
+                    <li>
+                        <code>&lt;a&gt;</code> –
+                        Creates a hyperlink.
+                    </li>
+
+                    <li>
+                        <code>&lt;img&gt;</code> –
+                        Displays an image.
+                    </li>
+
+                    <li>
+                        <code>&lt;form&gt;</code> –
+                        Creates a form for user input.
+                    </li>
+
+                    <li>
+                        <code>&lt;section&gt;</code> –
+                        Groups related content.
+                    </li>
+
+                </ul>
+
+
+                <div class="demo-box">
+
+                    <h4>HTML Practical Example</h4>
+
+                    <h3>Hello, I am a Web Developer!</h3>
+
+                    <p>
+                        This heading and paragraph are created
+                        using HTML elements.
+                    </p>
+
+                    <a href="#home">
+                        Return to Home
+                    </a>
+
+                </div>
+
+
+                <p class="mt-3">
+
+                    <strong>Explanation:</strong>
+
+                    HTML provides the structure of this portfolio.
+                    The headings, paragraphs, navigation links and
+                    content sections are created using semantic
+                    HTML elements.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- 3. CSS -->
+        <section id="css" class="section">
+
+            <div class="container">
+
+                <h2>3. CSS (Cascading Style Sheets)</h2>
+
+                <p>
+                    CSS is a stylesheet language used to control
+                    the appearance and layout of web pages.
+                    It allows developers to apply colours, fonts,
+                    spacing, borders, backgrounds and responsive
+                    layouts.
+                </p>
+
+
+                <h5>Important CSS Features</h5>
+
+                <ul>
+
+                    <li>Colours and backgrounds.</li>
+
+                    <li>Font sizes and typography.</li>
+
+                    <li>Margins and padding.</li>
+
+                    <li>Flexbox and Grid layouts.</li>
+
+                    <li>Responsive design using media queries.</li>
+
+                    <li>Transitions and animations.</li>
+
+                </ul>
+
+
+                <div class="css-demo">
+
+                    <h3>CSS Demonstration</h3>
+
+                    <p>
+                        This card demonstrates custom colours,
+                        borders, spacing, rounded corners,
+                        shadows and a hover effect.
+                    </p>
+
+                    <button class="btn btn-dark" type="button">
+                        Styled Button
+                    </button>
+
+                </div>
+
+
+                <p class="mt-3">
+
+                    <strong>Explanation:</strong>
+
+                    The external style.css file controls the design
+                    of this website. Separating presentation from
+                    HTML structure makes the website easier to
+                    maintain and keeps its appearance consistent.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- 4. Bootstrap -->
+        <section id="bootstrap" class="section bg-light">
+
+            <div class="container">
+
+                <h2>4. Bootstrap Framework</h2>
+
+                <p>
+                    Bootstrap is a popular frontend framework that
+                    helps developers build responsive and
+                    mobile-friendly websites. It provides ready-made
+                    components, a grid system, utility classes
+                    and interactive elements.
+                </p>
+
+
+                <h5>Bootstrap Features</h5>
+
+                <ul>
+
+                    <li>Responsive grid system.</li>
+
+                    <li>Navigation bars.</li>
+
+                    <li>Buttons and cards.</li>
+
+                    <li>Forms and alerts.</li>
+
+                    <li>Utility classes for spacing and layout.</li>
+
+                </ul>
+
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <div class="card shadow-sm h-100">
+
+                            <div class="card-body">
+
+                                <h5 class="card-title">
+                                    Bootstrap Card
+                                </h5>
+
+                                <p class="card-text">
+                                    This card uses Bootstrap classes
+                                    for layout, spacing and styling.
+                                </p>
+
+                                <button class="btn btn-primary"
+                                    type="button">
+                                    Example Button
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="alert alert-success h-100 mb-0"
+                            role="alert">
+
+                            <strong>Responsive Design!</strong>
+
+                            Resize the browser window to see how
+                            the Bootstrap grid changes the layout.
+                            The columns stack on smaller screens.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <p class="mt-3">
+
+                    <strong>Explanation:</strong>
+
+                    Bootstrap's row and col-md-6 classes arrange
+                    these examples in two columns on medium and
+                    larger screens. On smaller screens, the columns
+                    stack vertically.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- 5. JavaScript -->
+        <section id="javascript" class="section">
+
+            <div class="container">
+
+                <h2>5. JavaScript</h2>
+
+                <p>
+                    JavaScript is a programming language used to
+                    make websites interactive and dynamic. It can
+                    respond to user actions, validate forms,
+                    update webpage content and perform calculations.
+                </p>
+
+
+                <h5>JavaScript Features</h5>
+
+                <ul>
+
+                    <li>Event handling.</li>
+
+                    <li>DOM manipulation.</li>
+
+                    <li>Form validation.</li>
+
+                    <li>Calculations.</li>
+
+                    <li>Dynamic webpage updates.</li>
+
+                </ul>
+
+
+                <!-- Message Demonstration -->
+                <div class="demo-box">
+
+                    <h4>Interactive Message Demonstration</h4>
+
+                    <p id="message" aria-live="polite">
+                        Click the button to see JavaScript in action.
+                    </p>
+
+                    <button class="btn btn-primary"
+                        type="button"
+                        onclick="changeMessage()">
+
+                        Click Me
+
+                    </button>
+
+                </div>
+
+
+                <!-- Calculator -->
+                <div class="demo-box mt-4">
+
+                    <h4>Simple Addition Calculator</h4>
+
+                    <label for="number1" class="form-label">
+                        First Number
+                    </label>
+
+                    <input type="number"
+                        id="number1"
+                        class="form-control mb-2"
+                        placeholder="Enter first number">
+
+                    <label for="number2" class="form-label">
+                        Second Number
+                    </label>
+
+                    <input type="number"
+                        id="number2"
+                        class="form-control mb-2"
+                        placeholder="Enter second number">
+
+                    <button class="btn btn-success"
+                        type="button"
+                        onclick="calculateSum()">
+
+                        Calculate
+
+                    </button>
+
+                    <h5 id="result" class="mt-3" aria-live="polite">
+                        Result:
+                    </h5>
+
+                </div>
+
+
+                <!-- Date and Time -->
+                <div class="demo-box mt-4">
+
+                    <h4>Current Date and Time</h4>
+
+                    <p id="dateTime" aria-live="polite">
+                        Click below to display the current date and time.
+                    </p>
+
+                    <button class="btn btn-primary"
+                        type="button"
+                        onclick="showDateTime()">
+
+                        Show Date and Time
+
+                    </button>
+
+                </div>
+
+
+                <p class="mt-3">
+
+                    <strong>Explanation:</strong>
+
+                    JavaScript makes the buttons interactive.
+                    The message example changes webpage content
+                    when clicked. The calculator reads two input
+                    values and displays their sum. The date and
+                    time example displays the browser's current
+                    local date and time.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Contact Form: Backend and Database Demonstration -->
+        <section id="contact" class="section bg-light">
+
+            <div class="container">
+
+                <h2>Contact Me</h2>
+
+                <p>
+                    This contact form demonstrates communication
+                    between the frontend, backend API and MySQL
+                    database.
+                </p>
+
+
+                <form id="contactForm" class="demo-box">
+
+                    <div class="mb-3">
+
+                        <label for="name" class="form-label">
+                            Your Name
+                        </label>
+
+                        <input type="text"
+                            id="name"
+                            name="name"
+                            class="form-control"
+                            maxlength="100"
+                            required>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label for="email" class="form-label">
+                            Your Email
+                        </label>
+
+                        <input type="email"
+                            id="email"
+                            name="email"
+                            class="form-control"
+                            maxlength="150"
+                            required>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label for="contactMessage" class="form-label">
+                            Your Message
+                        </label>
+
+                        <textarea id="contactMessage"
+                            name="message"
+                            class="form-control"
+                            rows="4"
+                            maxlength="5000"
+                            required></textarea>
+
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary">
+                        Send Message
+                    </button>
+
+                    <p id="contactStatus"
+                        class="mt-3 mb-0"
+                        aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center p-4">
+
+        <div class="container">
+
+            <h5>CET138 – Full Stack Development</h5>
+
+            <p>Assignment 1 – ePortfolio</p>
+
+            <p>Student: ANAND KUMAR RAY</p>
+
+            <p>Student ID: 250971769</p>
+
+            <p>&copy; 2026 My Developer Portfolio</p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- Bootstrap JavaScript -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
