@@ -1,9 +1,11 @@
 
-/* =========================================
+/* ============================================
    CET138 FULL STACK DEVELOPMENT
-   Assignment 1 - Portfolio
-   Node.js Backend
-========================================= */
+   Assignment 1 - Developer Portfolio
+   Node.js + Express + MySQL Backend
+   Local Hosting: XAMPP
+   Online Hosting: Render + TiDB Cloud
+============================================ */
 
 const express = require("express");
 const mysql = require("mysql2/promise");
@@ -13,18 +15,41 @@ require("dotenv").config();
 const app = express();
 
 
-// 1. Middleware
+// ============================================
+// 1. SERVER CONFIGURATION
+// ============================================
+
+const PORT = process.env.PORT || 3000;
+
+
+// ============================================
+// 2. MIDDLEWARE
+// ============================================
 
 app.use(express.json({ limit: "10kb" }));
+
+app.use(express.urlencoded({
+    extended: true,
+    limit: "10kb"
+}));
+
+
+// ============================================
+// 3. STATIC WEBSITE FILES
+// ============================================
 
 app.use(express.static(path.join(__dirname, "public")));
 
 
-// 2. MySQL Database Connection
+// ============================================
+// 4. MYSQL DATABASE CONNECTION
+// ============================================
 
 const db = mysql.createPool({
 
     host: process.env.DB_HOST || "localhost",
+
+    port: Number(process.env.DB_PORT || 3306),
 
     user: process.env.DB_USER || "root",
 
@@ -32,31 +57,93 @@ const db = mysql.createPool({
 
     database: process.env.DB_NAME || "full_stack_development",
 
+    ssl: process.env.DB_SSL === "true"
+        ? { minVersion: "TLSv1.2" }
+        : undefined,
+
     waitForConnections: true,
 
     connectionLimit: 10,
 
-    queueLimit: 0
+    queueLimit: 0,
+
+    enableKeepAlive: true
 
 });
 
 
-// 3. API Test Route
+// ============================================
+// 5. HOME PAGE
+// ============================================
+
+app.get("/", (req, res) => {
+
+    res.sendFile(
+        path.join(__dirname, "public", "index.html")
+    );
+
+});
+
+
+// ============================================
+// 6. API HEALTH CHECK
+// ============================================
 
 app.get("/api", (req, res) => {
 
-    res.json({
+    res.status(200).json({
 
         success: true,
 
-        message: "Full Stack Development API is running."
+        message: "CET138 Portfolio API is running."
 
     });
 
 });
 
 
-// 4. Contact Form API
+// ============================================
+// 7. DATABASE CONNECTION TEST
+// ============================================
+
+app.get("/api/db-status", async (req, res) => {
+
+    try {
+
+        const connection = await db.getConnection();
+
+        await connection.ping();
+
+        connection.release();
+
+        res.status(200).json({
+
+            success: true,
+
+            message: "Database connected successfully."
+
+        });
+
+    } catch (error) {
+
+        console.error("Database connection error:", error.message);
+
+        res.status(503).json({
+
+            success: false,
+
+            message: "Database connection is unavailable."
+
+        });
+
+    }
+
+});
+
+
+// ============================================
+// 8. CONTACT FORM API
+// ============================================
 
 app.post("/api/contact", async (req, res) => {
 
@@ -64,15 +151,13 @@ app.post("/api/contact", async (req, res) => {
 
         const { name, email, message } = req.body;
 
-        // Validate input
+
+        // Check required fields
 
         if (
             typeof name !== "string" ||
             typeof email !== "string" ||
-            typeof message !== "string" ||
-            !name.trim() ||
-            !email.trim() ||
-            !message.trim()
+            typeof message !== "string"
         ) {
 
             return res.status(400).json({
@@ -86,7 +171,7 @@ app.post("/api/contact", async (req, res) => {
         }
 
 
-        // Clean input data
+        // Remove unnecessary spaces
 
         const cleanName = name.trim();
 
@@ -95,31 +180,68 @@ app.post("/api/contact", async (req, res) => {
         const cleanMessage = message.trim();
 
 
-        // Check input length and email format
+        // Validate empty fields
 
         if (
-            cleanName.length > 100 ||
-            cleanEmail.length > 150 ||
-            cleanMessage.length > 5000 ||
-            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)
+            !cleanName ||
+            !cleanEmail ||
+            !cleanMessage
         ) {
 
             return res.status(400).json({
 
                 success: false,
 
-                message: "Please enter valid details."
+                message: "All fields are required."
 
             });
 
         }
 
 
-        // Insert data into MySQL
+        // Validate field lengths
+
+        if (
+            cleanName.length > 100 ||
+            cleanEmail.length > 150 ||
+            cleanMessage.length > 5000
+        ) {
+
+            return res.status(400).json({
+
+                success: false,
+
+                message: "Your submitted information is too long."
+
+            });
+
+        }
+
+
+        // Validate email address
+
+        const emailPattern =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(cleanEmail)) {
+
+            return res.status(400).json({
+
+                success: false,
+
+                message: "Please enter a valid email address."
+
+            });
+
+        }
+
+
+        // Insert contact information into database
 
         const sql = `
 
-            INSERT INTO contacts (name, email, message)
+            INSERT INTO contacts
+            (name, email, message)
 
             VALUES (?, ?, ?)
 
@@ -137,13 +259,13 @@ app.post("/api/contact", async (req, res) => {
         ]);
 
 
-        // Send successful response
+        // Successful response
 
         res.status(201).json({
 
             success: true,
 
-            message: "Your message was saved successfully.",
+            message: "Your message was saved successfully!",
 
             contactId: result.insertId
 
@@ -158,7 +280,7 @@ app.post("/api/contact", async (req, res) => {
 
             success: false,
 
-            message: "A server error occurred. Please try again later."
+            message: "Unable to save your message. Please try again."
 
         });
 
@@ -167,47 +289,78 @@ app.post("/api/contact", async (req, res) => {
 });
 
 
-// 5. Server Configuration
+// ============================================
+// 9. INVALID API ROUTE
+// ============================================
 
-const PORT = process.env.PORT || 3000;
+app.use("/api", (req, res) => {
+
+    res.status(404).json({
+
+        success: false,
+
+        message: "API endpoint not found."
+
+    });
+
+});
 
 
-// 6. Start Server and Check Database
+// ============================================
+// 10. GENERAL ERROR HANDLER
+// ============================================
 
-async function startServer() {
+app.use((error, req, res, next) => {
+
+    console.error("Server error:", error.message);
+
+    res.status(500).json({
+
+        success: false,
+
+        message: "An unexpected server error occurred."
+
+    });
+
+});
+
+
+// ============================================
+// 11. START SERVER
+// ============================================
+
+app.listen(PORT, "0.0.0.0", async () => {
+
+    console.log("----------------------------------");
+
+    console.log("CET138 Portfolio Server Started");
+
+    console.log(`Server running on port ${PORT}`);
+
+    console.log("----------------------------------");
+
+
+    // Check database connection
 
     try {
 
         const connection = await db.getConnection();
 
-        console.log("Connected to MySQL database successfully.");
+        console.log("MySQL database connected successfully.");
 
         connection.release();
-
-
-        app.listen(PORT, () => {
-
-            console.log(
-                `Server running at http://localhost:${PORT}`
-            );
-
-        });
-
 
     } catch (error) {
 
         console.error(
-            "Could not connect to MySQL:",
+            "Database connection failed:",
             error.message
         );
 
-        process.exit(1);
+        console.log(
+            "Check your database environment variables."
+        );
 
     }
 
-}
-
-
-// Start Application
-
-startServer();
+});
