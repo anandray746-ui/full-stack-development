@@ -4,7 +4,7 @@
    Assignment 1 - Developer Portfolio
    Node.js + Express + MySQL Backend
    Local Hosting: XAMPP
-   Online Hosting: Render + TiDB Cloud
+   Online Hosting: Railway + MySQL
 ============================================ */
 
 const express = require("express");
@@ -14,13 +14,11 @@ require("dotenv").config();
 
 const app = express();
 
-
 // ============================================
 // 1. SERVER CONFIGURATION
 // ============================================
 
 const PORT = process.env.PORT || 3000;
-
 
 // ============================================
 // 2. MIDDLEWARE
@@ -33,13 +31,11 @@ app.use(express.urlencoded({
     limit: "10kb"
 }));
 
-
 // ============================================
 // 3. STATIC WEBSITE FILES
 // ============================================
 
 app.use(express.static(path.join(__dirname, "public")));
-
 
 // ============================================
 // 4. MYSQL DATABASE CONNECTION
@@ -57,8 +53,15 @@ const db = mysql.createPool({
 
     database: process.env.DB_NAME || "full_stack_development",
 
+    // Railway MySQL caching_sha2_password authentication
+    allowPublicKeyRetrieval: true,
+
+    // Enable TLS when configured
     ssl: process.env.DB_SSL === "true"
-        ? { minVersion: "TLSv1.2" }
+        ? {
+            minVersion: "TLSv1.2",
+            rejectUnauthorized: true
+        }
         : undefined,
 
     waitForConnections: true,
@@ -71,7 +74,6 @@ const db = mysql.createPool({
 
 });
 
-
 // ============================================
 // 5. HOME PAGE
 // ============================================
@@ -83,7 +85,6 @@ app.get("/", (req, res) => {
     );
 
 });
-
 
 // ============================================
 // 6. API HEALTH CHECK
@@ -101,20 +102,19 @@ app.get("/api", (req, res) => {
 
 });
 
-
 // ============================================
 // 7. DATABASE CONNECTION TEST
 // ============================================
 
 app.get("/api/db-status", async (req, res) => {
 
+    let connection;
+
     try {
 
-        const connection = await db.getConnection();
+        connection = await db.getConnection();
 
         await connection.ping();
-
-        connection.release();
 
         res.status(200).json({
 
@@ -126,7 +126,10 @@ app.get("/api/db-status", async (req, res) => {
 
     } catch (error) {
 
-        console.error("Database connection error:", error.message);
+        console.error(
+            "Database connection error:",
+            error.message
+        );
 
         res.status(503).json({
 
@@ -136,10 +139,15 @@ app.get("/api/db-status", async (req, res) => {
 
         });
 
+    } finally {
+
+        if (connection) {
+            connection.release();
+        }
+
     }
 
 });
-
 
 // ============================================
 // 8. CONTACT FORM API
@@ -150,7 +158,6 @@ app.post("/api/contact", async (req, res) => {
     try {
 
         const { name, email, message } = req.body;
-
 
         // Check required fields
 
@@ -170,7 +177,6 @@ app.post("/api/contact", async (req, res) => {
 
         }
 
-
         // Remove unnecessary spaces
 
         const cleanName = name.trim();
@@ -178,7 +184,6 @@ app.post("/api/contact", async (req, res) => {
         const cleanEmail = email.trim();
 
         const cleanMessage = message.trim();
-
 
         // Validate empty fields
 
@@ -198,7 +203,6 @@ app.post("/api/contact", async (req, res) => {
 
         }
 
-
         // Validate field lengths
 
         if (
@@ -217,7 +221,6 @@ app.post("/api/contact", async (req, res) => {
 
         }
 
-
         // Validate email address
 
         const emailPattern =
@@ -235,18 +238,13 @@ app.post("/api/contact", async (req, res) => {
 
         }
 
-
         // Insert contact information into database
 
         const sql = `
-
             INSERT INTO contacts
             (name, email, message)
-
             VALUES (?, ?, ?)
-
         `;
-
 
         const [result] = await db.execute(sql, [
 
@@ -257,7 +255,6 @@ app.post("/api/contact", async (req, res) => {
             cleanMessage
 
         ]);
-
 
         // Successful response
 
@@ -271,10 +268,12 @@ app.post("/api/contact", async (req, res) => {
 
         });
 
-
     } catch (error) {
 
-        console.error("Contact form error:", error.message);
+        console.error(
+            "Contact form error:",
+            error.message
+        );
 
         res.status(500).json({
 
@@ -287,7 +286,6 @@ app.post("/api/contact", async (req, res) => {
     }
 
 });
-
 
 // ============================================
 // 9. INVALID API ROUTE
@@ -304,7 +302,6 @@ app.use("/api", (req, res) => {
     });
 
 });
-
 
 // ============================================
 // 10. GENERAL ERROR HANDLER
@@ -324,7 +321,6 @@ app.use((error, req, res, next) => {
 
 });
 
-
 // ============================================
 // 11. START SERVER
 // ============================================
@@ -339,16 +335,19 @@ app.listen(PORT, "0.0.0.0", async () => {
 
     console.log("----------------------------------");
 
-
     // Check database connection
+
+    let connection;
 
     try {
 
-        const connection = await db.getConnection();
+        connection = await db.getConnection();
 
-        console.log("MySQL database connected successfully.");
+        await connection.ping();
 
-        connection.release();
+        console.log(
+            "MySQL database connected successfully."
+        );
 
     } catch (error) {
 
@@ -357,9 +356,11 @@ app.listen(PORT, "0.0.0.0", async () => {
             error.message
         );
 
-        console.log(
-            "Check your database environment variables."
-        );
+    } finally {
+
+        if (connection) {
+            connection.release();
+        }
 
     }
 
